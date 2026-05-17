@@ -1,20 +1,33 @@
 # Failure Intelligence Platform
 
-An evolving ML project for predictive maintenance and manufacturing quality.
+Production-minded ML project for predictive maintenance and manufacturing quality.
 
-This repository starts with a deliberately narrow Stage 1 goal: binary failure prediction on the public UCI AI4I 2020 Predictive Maintenance dataset. The project is designed to grow from a clear modeling core into a production-style ML system.
+This project builds an evolving machine-learning system for failure prediction, starting with a leakage-aware binary classifier on the public UCI AI4I 2020 Predictive Maintenance dataset. The goal is to demonstrate practical ML engineering: problem framing, baseline comparison, class-imbalance-aware metrics, confusion matrix analysis, error analysis, reproducible training workflows, and a path toward production-style inference.
 
-## Project Story
+## Why This Project Exists
 
-The long-term goal is to build a failure intelligence platform that can:
+Many ML demos stop at training a model and reporting accuracy. This project is designed to show the engineering work around the model:
 
-- predict whether a machine or process state is likely to fail
-- explain the operational tradeoff between missed failures and false alarms
-- compare simple baselines against stronger models
-- preserve reproducible training and evaluation artifacts
-- eventually expose model predictions through production-style workflows
+- defining a realistic prediction target
+- excluding leakage-prone columns
+- comparing against simple baselines
+- evaluating precision, recall, F1, and confusion matrix
+- inspecting model errors instead of trusting one score
+- preserving repeatable train/evaluate/predict workflows
 
-The first stage is intentionally classical ML. No deep learning, agents, or RAG yet.
+The long-term direction is to grow this into a production-style ML system for failure intelligence, manufacturing quality, and operational decision support.
+
+## Project Direction
+
+The platform evolves in stages:
+
+1. Binary failure prediction using AI4I.
+2. Manufacturing quality classification using SECOM.
+3. Model comparison and explainability.
+4. Reproducible ML engineering workflows.
+5. Production-style inference, batch scoring, monitoring, and service APIs.
+
+Stage 1 intentionally focuses on classical ML before adding service infrastructure.
 
 ## Dataset Progression
 
@@ -27,6 +40,8 @@ The first stage is intentionally classical ML. No deep learning, agents, or RAG 
 We want to predict whether a machine will fail using only observation-time machine/process features so a monitoring system can flag risky cases for review. Missed failures are costly, so recall matters, but precision must remain credible enough that alerts are not ignored.
 
 See [docs/stage-1-ai4i-framing.md](docs/stage-1-ai4i-framing.md).
+
+AI4I is synthetic, so this stage is used for controlled ML workflow development rather than proof of real industrial performance.
 
 ## Workflows
 
@@ -68,19 +83,19 @@ python -m failure_intelligence.cli predict --model artifacts/models/stage1_failu
 
 ## Current Scope
 
-Implemented now:
+Implemented in Stage 1:
 
-- Stage 1 problem framing
-- AI4I schema and leakage-aware feature policy
-- train / validation / test split
+- leakage-aware feature policy for AI4I
+- stratified train / validation / test split
 - majority-class baseline
 - logistic regression baseline
 - random forest comparison model
-- metrics report
+- validation and test metrics
 - confusion matrix
 - error analysis by product type
 - saved model artifact
-- focused unit tests
+- CLI workflows for train, evaluate, and predict
+- focused tests for data validation and model workflow behavior
 
 Deferred intentionally:
 
